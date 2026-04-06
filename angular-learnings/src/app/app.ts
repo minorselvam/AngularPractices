@@ -1,11 +1,12 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,              // mark as standalone
+  imports: [RouterOutlet, RouterLink],       // import RouterOutlet for routing
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']       // plural: styleUrls
 })
 export class App {
   protected readonly title = signal('angular-learnings');
